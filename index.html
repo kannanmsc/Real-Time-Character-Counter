@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Character Counter</title>
+    <style>
+        .warning {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Message (200 characters max)</h3>
+
+<textarea id="message" rows="5" cols="40" placeholder="Type your message..."></textarea>
+
+<p id="counter">0 / 200 characters</p>
+<p class="warning" id="warningMsg">Character limit reached!</p>
+
+<script>
+    const textarea = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const warning = document.getElementById("warningMsg");
+
+    const maxChars = 200;
+
+    textarea.addEventListener("input", function () {
+        let textLength = textarea.value.length;
+
+        // Prevent typing beyond limit
+        if (textLength > maxChars) {
+            textarea.value = textarea.value.substring(0, maxChars);
+            textLength = maxChars;
+            warning.style.display = "block";
+        } else {
+            warning.style.display = "none";
+        }
+
+        // Update counter
+        counter.textContent = textLength + " / " + maxChars + " characters";
+    });
+</script>
+
+</body>
+</html>
